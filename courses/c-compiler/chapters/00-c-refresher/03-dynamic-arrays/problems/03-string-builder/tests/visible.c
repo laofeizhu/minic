@@ -3,11 +3,11 @@
 
 TEST(example_1_build_a_line) {
     StrBuf sb = {0};
-    sb_append(&sb, "mov x0, ");
-    sb_append(&sb, "#42");
+    sb_append(&sb, "movq $42, ");
+    sb_append(&sb, "%rax");
     sb_append_char(&sb, '\n');
-    ASSERT_EQ_STR(sb_cstr(&sb), "mov x0, #42\n");
-    ASSERT_EQ_INT(sb.len, 12);
+    ASSERT_EQ_STR(sb_cstr(&sb), "movq $42, %rax\n");
+    ASSERT_EQ_INT(sb.len, 15);
     sb_free(&sb);
 }
 

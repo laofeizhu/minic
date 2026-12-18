@@ -14,10 +14,9 @@ Follow one program all the way down. Every stage turns one representation into t
                     └─ Num 42
    │ code generator (ch 4+)
    ▼
- assembly        .globl _main
-                 .p2align 2
-             _main:
-                 mov x0, #42
+ assembly        .globl main
+             main:
+                 movq $42, %rax
                  ret
    │ cc (assembler + linker: borrowed, not written)
    ▼
@@ -34,7 +33,7 @@ text into a runnable program. Your compiler's whole job is *producing the right 
 | `int x = 3$;` | lexer | `$` isn't any token |
 | `return 42` (no `;`) | parser | every token is fine; the *order* is wrong |
 | `return y;` with no `y` | semantic check (ch 6) | grammatically fine, but `y` doesn't exist |
-| `mov x0, #70000` | assembler | your compiler emitted an instruction that can't exist (ch 1.3★) |
+| `addq %rax, $5` | assembler | your compiler emitted an instruction that can't exist (a constant can't be a destination) |
 
 ### The exit code: your first output channel
 
@@ -63,5 +62,5 @@ $ printf 'int main() { return 42; }' > r.c
 $ clang -S -O0 -o - r.c
 ```
 
-clang prints ~20 lines: `.cfi_*`, `.build_version`, a stack frame. Almost all of it is bookkeeping.
-The 5 lines in the picture above are the part that matters, and they're all you need to emit.
+clang prints ~20 lines: `.cfi_*`, `.section`, `.ident`, a stack frame. Almost all of it is bookkeeping.
+The 4 lines in the picture above are the part that matters, and they're all you need to emit.

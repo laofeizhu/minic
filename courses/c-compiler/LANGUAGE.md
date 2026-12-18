@@ -23,8 +23,8 @@ The chapter column says when a feature arrives. The language grows with your com
 
 ## Types (ch 9)
 
-- `int`: **64-bit signed**. This is the only deviation from C, because it keeps arm64 codegen to one register
-  width (`x` registers everywhere). Overflow wraps (two's complement).
+- `int`: **64-bit signed**. This is the only deviation from C, because it keeps x86-64 codegen to one register
+  width (`%r..` registers everywhere). Overflow wraps (two's complement).
 - `int *` and pointers to pointers: `&x`, `*p`, `p + n` scales by 8.
 - `int a[N]`: fixed-size local arrays, `a[i]` means `*(a + i)`.
 
@@ -74,7 +74,7 @@ int add(int a, int b) { return a + b; }
 int main() { putchar(48 + add(2, 3)); return 0; }
 ```
 
-- All functions return `int` and take at most 8 `int`/pointer parameters (AAPCS64 registers `x0`-`x7`).
+- All functions return `int` and take at most 6 `int`/pointer parameters (System V registers `%rdi`, `%rsi`, `%rdx`, `%rcx`, `%r8`, `%r9`).
 - A function must be declared or defined before it is called (as in C99+). Recursion works.
 - Globals (ch 10): `int g;`, `int g = 5;` and arrays `int tape[30000];`, zero-initialized. An initializer
   must be a literal.

@@ -1,26 +1,25 @@
 #include "minic_test.h"
 #include "mcc.h"
 
-#define HEAD "    .globl _main\n    .p2align 2\n_main:\n"
+#define HEAD "    .globl main\nmain:\n"
 
-TEST(boundary_65536) {
+TEST(boundary_int32_max_stays_movq) {
     StrBuf out = {0};
-    emit_program(&out, 65536);
-    ASSERT_EQ_STR(sb_cstr(&out), HEAD "    movz x0, #0\n    movk x0, #1, lsl #16\n    ret\n");
+    emit_program(&out, 2147483647L);
+    ASSERT_EQ_STR(sb_cstr(&out), HEAD "    movq $2147483647, %rax\n    ret\n");
     sb_free(&out);
 }
 
-TEST(skips_zero_chunks) {
+TEST(two_to_the_32) {
     StrBuf out = {0};
-    emit_program(&out, 4294967296L);  // 2^32: only chunk 2 is non-zero
-    ASSERT_EQ_STR(sb_cstr(&out), HEAD "    movz x0, #0\n    movk x0, #1, lsl #32\n    ret\n");
+    emit_program(&out, 4294967296L);
+    ASSERT_EQ_STR(sb_cstr(&out), HEAD "    movabsq $4294967296, %rax\n    ret\n");
     sb_free(&out);
 }
 
-TEST(all_four_chunks) {
+TEST(int64_max) {
     StrBuf out = {0};
     emit_program(&out, 9223372036854775807L);
-    ASSERT_EQ_STR(sb_cstr(&out), HEAD "    movz x0, #65535\n    movk x0, #65535, lsl #16\n"
-                                      "    movk x0, #65535, lsl #32\n    movk x0, #32767, lsl #48\n    ret\n");
+    ASSERT_EQ_STR(sb_cstr(&out), HEAD "    movabsq $9223372036854775807, %rax\n    ret\n");
     sb_free(&out);
 }

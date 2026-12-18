@@ -1,0 +1,6 @@
+title = "Copy, not link"
+kind = "predict"
+difficulty = "easy"
+answer = "4"
+explain = "`movq %rcx, %rax` copies the value 3 into rax. Changing rcx to 9 afterwards doesn't touch rax, the same way `int b = a; a = 9;` leaves b alone, or `free(p)` can't change your p. Then rax = 3 + 1 = 4."
+wrong = "After `movq %rcx, %rax`, are rax and rcx connected in any way? Trace both columns row by row."

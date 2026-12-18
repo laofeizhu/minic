@@ -11,7 +11,7 @@ Use your `next_token()` from 1.3-03: `compile` reads tokens one by one and check
 - Otherwise print one line `error: <what you expected>` to **stderr** and return `1`.
   Wording is up to you, e.g. `error: expected ';'`.
 
-`N` follows mini-C: `0` or `[1-9][0-9]*`, at most 65535.
+`N` follows mini-C: `0` or `[1-9][0-9]*`, at most 2147483647.
 
 The tests build the whole project (`make` does the same), compile each program with **your** `mcc`,
 assemble it, run it and check the exit code. For a rejected program they check that `mcc` exits non-zero.

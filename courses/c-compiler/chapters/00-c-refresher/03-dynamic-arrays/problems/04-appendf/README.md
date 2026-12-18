@@ -1,4 +1,4 @@
-Codegen reads much better as `sb_appendf(&out, "  mov x0, #%ld\n", value);`. Add it:
+Codegen reads much better as `sb_appendf(&out, "  movq $%ld, %%rax\n", value);`. Add it:
 
 ```c
 void sb_appendf(StrBuf *sb, const char *fmt, ...);
@@ -9,12 +9,12 @@ the starter (a reference version of the previous problem).
 
 **Example 1**
 ```
-sb_appendf(&sb, "  mov x0, #%d\n", 42)   →  "  mov x0, #42\n"
+sb_appendf(&sb, "  movq $%d, %%rax\n", 42)   →  "  movq $42, %rax\n"
 ```
 
 **Example 2**
 ```
-sb_appendf(&sb, "%s:", "_main"); sb_appendf(&sb, "%s", "\n")   →  "_main:\n"
+sb_appendf(&sb, "%s:", "main"); sb_appendf(&sb, "%s", "\n")   →  "main:\n"
 ```
 
 **Constraints**

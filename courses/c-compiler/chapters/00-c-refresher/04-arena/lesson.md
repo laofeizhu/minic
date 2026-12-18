@@ -22,11 +22,11 @@ base                                                   base + cap
 
 ## Alignment
 
-On arm64, an 8-byte `long` or pointer should live at an address divisible by 8. Misaligned data is
-slower and, for some instructions, illegal. So before handing out memory for an object with
+On x86-64, an 8-byte `long` or pointer should live at an address divisible by 8. Misaligned data is
+slower and, for some instructions (SSE loads, atomics), illegal. So before handing out memory for an object with
 alignment `A`, round the offset **up** to the next multiple of `A`.
 
-`_Alignof(T)` (C11) gives a type's required alignment. On arm64 macOS:
+`_Alignof(T)` (C11) gives a type's required alignment. On x86-64 Linux:
 
 | type | `sizeof` | `_Alignof` |
 |---|---|---|

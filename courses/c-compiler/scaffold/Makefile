@@ -5,7 +5,7 @@ mcc: src/*.c src/*.h
 	cc $(CFLAGS) src/*.c -o mcc
 
 try: mcc
-	./mcc $(P) -o /tmp/mcc-out.s && cc /tmp/mcc-out.s -o /tmp/mcc-out && /tmp/mcc-out; echo "exit code: $$?"
+	./mcc $(P) -o /tmp/mcc-out.s && cc -Wa,--noexecstack /tmp/mcc-out.s -o /tmp/mcc-out && /tmp/mcc-out; echo "exit code: $$?"
 
 clean:
 	rm -rf mcc mcc.dSYM

@@ -1,7 +1,7 @@
-title = "Big numbers: movz + movk"
+title = "Big numbers: movabsq"
 kind = "code"
 mode = "project"
-difficulty = "hard"
+difficulty = "medium"
 challenge = true
 est_minutes = 40
 [files]
@@ -13,9 +13,10 @@ source = "int main() { return 42; }\n"
 exit_code = 42
 
 [[e2e]]
-name = "seventy_thousand"
-source = "int main() { return 70000; }\n"
-exit_code = 70000
+name = "two_to_the_31"
+source = "int main() { return 2147483648; }\n"
+exit_code = 0
+asm_contains = ["movabsq"]
 
 [[e2e]]
 name = "two_to_the_32"

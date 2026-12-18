@@ -55,7 +55,7 @@ stopped reading.
 
 ## `sizeof` is about types, not contents
 
-On arm64, `sizeof(int) == 4`, `sizeof(long) == 8`, and **every pointer is 8 bytes**.
+On x86-64 Linux, `sizeof(int) == 4`, `sizeof(long) == 8`, and **every pointer is 8 bytes**.
 `sizeof` is computed by the compiler from the *type* — it never looks at what's stored.
 
 ```c

@@ -29,7 +29,7 @@ void emit_program(StrBuf *out, long value);
 const char *next_token(const char **p, size_t *len);
 
 // ---- compile.c (1.3-04) ----
-// Compile mini-C source text, appending arm64 assembly to out.
+// Compile mini-C source text, appending x86-64 assembly to out.
 // Returns 0 on success. On error: prints "error: <message>\n" to stderr and returns 1.
 int compile(const char *src, StrBuf *out);
 

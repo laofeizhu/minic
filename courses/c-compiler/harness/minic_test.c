@@ -1,5 +1,6 @@
 /* minic_test.c — runner for minic_test.h. Do not edit; minic links it in. */
 #define _DARWIN_C_SOURCE
+#define _GNU_SOURCE
 #define _DEFAULT_SOURCE
 #include "minic_test.h"
 

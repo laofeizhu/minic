@@ -18,10 +18,10 @@ void sb_free(StrBuf *sb);                                // free and reset to {0
 **Example 1**
 ```
 StrBuf sb = {0};
-sb_append(&sb, "mov x0, ");
-sb_append(&sb, "#42");
+sb_append(&sb, "movq $42, ");
+sb_append(&sb, "%rax");
 sb_append_char(&sb, '\n');
-→ sb_cstr(&sb) == "mov x0, #42\n",  sb.len == 12
+→ sb_cstr(&sb) == "movq $42, %rax\n",  sb.len == 15
 ```
 
 **Example 2**

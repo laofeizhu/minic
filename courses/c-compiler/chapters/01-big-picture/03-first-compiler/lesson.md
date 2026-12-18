@@ -81,6 +81,6 @@ word, with no special cases. That's also how real C lexers decide.
 
 ### Numbers follow mini-C's rules (0.2-05)
 
-`0`, or a non-zero digit followed by digits. `007` is an error. For chapter 1, `N ≤ 65535` (the 16-bit
+`0`, or a non-zero digit followed by digits. `007` is an error. For chapter 1, `N ≤ 2147483647` (the 32-bit
 immediate limit from 1.2; the ★ problem lifts it). A number is a word, so `42abc` is one token and
 not a number.

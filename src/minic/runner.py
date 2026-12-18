@@ -202,11 +202,11 @@ def _e2e_case(r: TestResult, case: dict, i: int, asm_mode: bool, mcc: Path, src_
     asm = asm_path.read_text() if asm_path.exists() else ""
     listing = "your assembly:\n" + _numbered(asm)
     for word in case.get("asm_contains", []):
-        if not re.search(rf"\b{re.escape(word)}\b", re.sub(r"//.*", "", asm)):
+        if not re.search(rf"\b{re.escape(word)}\b", re.sub(r"#.*", "", asm)):
             fail("assembly uses", repr(word), "not found", listing)
             return
     exe = build / f"t{i}"
-    ap = _proc(["cc", str(asm_path), "-o", str(exe)], timeout)
+    ap = _proc(["cc", "-Wa,--noexecstack", str(asm_path), "-o", str(exe)], timeout)
     if ap.returncode != 0:
         fail("build with cc (assemble + link)", "ok", "error",
              ap.stderr.replace(str(asm_path), asm_path.name).strip() + "\n" + listing)

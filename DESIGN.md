@@ -292,17 +292,17 @@ no preprocessor/strings/structs. Every mini-C program is valid C, so `clang` is 
 Cut features come back as optional ★ extensions. Chapter 0 practises *real* C (the language you write the
 compiler in); only the compiler's input is mini-C.
 
-Target: **arm64 macOS assembly** (native on this Mac; symbols need a `_` prefix).
+Target: **x86-64 Linux assembly, AT&T syntax** (GNU as via `cc`; native on ubt, where minic runs since 2026-12-18. Ported from arm64 macOS when the project moved there).
 Approach is incremental, in the spirit of Ghuloum's "incremental approach" / Sandler's *Writing a C Compiler*:
 every chapter ends with a compiler that works end-to-end for a bigger slice of mini-C.
 
 | # | Chapter | You end up with |
 |---|---|---|
 | 0 | C refresher: pointers, strings, structs, `malloc`, arena allocator, dynamic arrays | utility lib your compiler uses |
-| 1 | Big picture: source → tokens → AST → asm; reading arm64 asm, calling `cc` | `return 42` compiler (hard-coded) |
+| 1 | Big picture: source → tokens → AST → asm; reading x86-64 asm, calling `cc` | `return 42` compiler (hard-coded) |
 | 2 | Lexer: mini-C tokens, keywords, decimal literals, `//` comments, error locations | `lex()` + token dump |
 | 3 | Parsing expressions: grammars, recursive descent, precedence climbing, AST | `parse_expr()` + AST printer |
-| 4 | Codegen I: stack machine on arm64, `+ - * / %`, unary `-` | `int main(){return 2+3*4;}` |
+| 4 | Codegen I: stack machine on x86-64, `+ - * / %`, unary `-` | `int main(){return 2+3*4;}` |
 | 5 | Comparisons & logic: `== != < <= > >= ! && \|\|`, short-circuit | boolean expressions |
 | 6 | Locals & statements: `int x = e;`, assignment, stack frames, blocks, scopes | multi-statement programs |
 | 7 | Control flow: `if/else`, `while`, `for`, `break/continue` | loops |
@@ -314,11 +314,11 @@ every chapter ends with a compiler that works end-to-end for a bigger slice of m
 Each part follows the same rhythm: **lesson → predict trace (the exact mechanism) → project build → optional
 challenge**, with "Trace these before you submit" on every code problem (see §3b).
 
-Chapter 1 as built: 1.1 the pipeline (stage quiz, count tokens, exit code & 255) · 1.2 reading arm64
-(register traces incl. "copy, not link", `_main`, hand-compile `(4+3)*6` as a `.s` file checked by e2e) ·
+Chapter 1 as built: 1.1 the pipeline (stage quiz, count tokens, exit code & 255) · 1.2 reading x86-64
+(register traces incl. "copy, not link", AT&T operand order, hand-compile `(4+3)*6` as a `.s` file checked by e2e) ·
 1.3 first compiler (cursor trace, `emit_program`, `next_token` (a tiny lexer returning slices), `compile()`
 checking the token sequence of `int main() { return N; }`,
-★ `movz`/`movk` for 64-bit literals with overflow checks).
+★ `movabsq` for literals above 2³¹−1 with overflow checks).
 
 ## 8. Build plan
 
@@ -334,7 +334,7 @@ checking the token sequence of `int main() { return N; }`,
 
 ## 9. Open questions
 
-- Target arch: arm64 macOS only, or also x86-64 Linux (via Docker) for portability with most references?
+- Target arch: decided 2026-12-18, x86-64 Linux only (the course runs on ubt).
 - Should project problems be strictly linear, or allow skipping with auto-adopt of prior checkpoints?
 - Course content: hand-written, Claude-generated + reviewed, or adapted from an existing book's structure?
 - One repo (engine + courses) to start, split later? (Recommendation: one repo, `courses/` subdir, split once

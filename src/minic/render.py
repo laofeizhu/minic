@@ -49,7 +49,8 @@ def _first_lines(s: str, n: int) -> str:
     return "\n".join(lines[:n]) + (f"\n… ({len(lines) - n} more lines)" if len(lines) > n else "")
 
 
-HARNESS_FRAMES = ("minic_test.c", "dyld", "libsystem", "libclang_rt", "<unknown")
+HARNESS_FRAMES = ("minic_test.c", "dyld", "libsystem", "libclang_rt", "<unknown",
+                  "libc.so", "libasan", "libubsan", "__libc_start", "_start")
 
 
 def condense_crash(output: str) -> str:

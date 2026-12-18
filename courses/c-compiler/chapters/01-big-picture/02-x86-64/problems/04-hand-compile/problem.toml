@@ -13,4 +13,4 @@ exit_code = 42
 [[e2e]]
 name = "really_multiplies"
 exit_code = 42
-asm_contains = ["mul", "add"]
+asm_contains = ["imulq", "addq"]

@@ -7,28 +7,28 @@ void emit_program(StrBuf *out, long value);
 It **appends** this exact text to `out` (4-space indents, a newline after every line):
 
 ```
-    .globl _main
-    .p2align 2
-_main:
-    mov x0, #42
+    .globl main
+main:
+    movq $42, %rax
     ret
 ```
 
-with `42` replaced by `value`. For this chapter `0 ≤ value ≤ 65535`.
+with `42` replaced by `value`. For this chapter `0 ≤ value ≤ 2147483647`.
 
 **Example**
 
 ```
 StrBuf out = {0};
 emit_program(&out, 7);
-sb_cstr(&out)  →  "    .globl _main\n    .p2align 2\n_main:\n    mov x0, #7\n    ret\n"
+sb_cstr(&out)  →  "    .globl main\nmain:\n    movq $7, %rax\n    ret\n"
 ```
 
-`sb_appendf` (you wrote it in 0.3-04) does the formatting. `%ld` prints a `long`.
+`sb_appendf` (you wrote it in 0.3-04) does the formatting. `%ld` prints a `long`, and `%%` prints a
+literal `%` (you need it for `%rax`).
 
 **Trace these before you submit**
 
 | case | expect |
 |---|---|
-| `value = 0` | `mov x0, #0` |
+| `value = 0` | `movq $0, %rax` |
 | `out` already holds text | your program goes **after** it |

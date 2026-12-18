@@ -1,0 +1,6 @@
+title = "Which side is the destination?"
+kind = "predict"
+difficulty = "easy"
+answer = "8"
+explain = "AT&T puts the destination last. `subq %rcx, %rax` is rax = rax - rcx = 10 - 2 = 8; rcx is only read. (Intel syntax, used by the Intel manuals, writes the same instruction as `sub rax, rcx`: destination first. Always check which syntax you're reading.)"
+wrong = "In AT&T syntax `op src, dst` means dst = dst op src. Which register gets written, and what is subtracted from what?"

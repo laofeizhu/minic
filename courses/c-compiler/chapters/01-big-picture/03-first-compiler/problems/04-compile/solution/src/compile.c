@@ -29,7 +29,7 @@ int compile(const char *src, StrBuf *out) {
     for (size_t i = 0; i < n; i++) {
         if (!isdigit((unsigned char)t[i])) return fail("a number", t, n);
         value = value * 10 + (t[i] - '0');
-        if (value > 65535) return fail("a number <= 65535", t, n);
+        if (value > 2147483647) return fail("a number <= 2147483647", t, n);
     }
 
     const char *after[] = {";", "}"};

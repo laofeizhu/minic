@@ -1,0 +1,6 @@
+title = "Trace the registers"
+kind = "predict"
+difficulty = "easy"
+answer = "10"
+explain = "rax=5, rcx=7, rax=5+7=12, rax=12-2=10, ret → exit code 10."
+wrong = "Make the table: one row per instruction, columns rax and rcx. In AT&T syntax the destination is the LAST operand."

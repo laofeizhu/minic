@@ -1,7 +1,7 @@
 # minic
 
 Learn big things by building them, in small hands-on steps, without leaving the terminal.
-First course: **Build a C Compiler in C** (arm64 macOS) for **mini-C**, a small C subset ([spec](courses/c-compiler/LANGUAGE.md)). Design: [DESIGN.md](DESIGN.md).
+First course: **Build a C Compiler in C** (x86-64 Linux) for **mini-C**, a small C subset ([spec](courses/c-compiler/LANGUAGE.md)). Design: [DESIGN.md](DESIGN.md).
 
 ## Run
 
