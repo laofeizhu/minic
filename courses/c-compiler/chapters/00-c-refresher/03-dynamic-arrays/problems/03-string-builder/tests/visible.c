@@ -1,4 +1,4 @@
-#include "forge_test.h"
+#include "minic_test.h"
 #include "strbuf.h"
 
 TEST(example_1_build_a_line) {

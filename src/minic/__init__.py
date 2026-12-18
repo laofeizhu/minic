@@ -1,4 +1,4 @@
-"""forge — learn by building, in the terminal."""
+"""minic — learn by building, in the terminal."""
 
 
 def main() -> None:

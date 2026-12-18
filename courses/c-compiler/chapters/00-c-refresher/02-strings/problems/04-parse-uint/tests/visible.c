@@ -1,4 +1,4 @@
-#include "forge_test.h"
+#include "minic_test.h"
 #include "parse_uint.h"
 
 TEST(example_1_number_then_operator) {

@@ -1,4 +1,4 @@
-#include "forge_test.h"
+#include "minic_test.h"
 #include "ident.h"
 
 TEST(range_edges) {

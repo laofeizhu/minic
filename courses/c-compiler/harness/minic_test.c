@@ -1,7 +1,7 @@
-/* forge_test.c — runner for forge_test.h. Do not edit; forge links it in. */
+/* minic_test.c — runner for minic_test.h. Do not edit; minic links it in. */
 #define _DARWIN_C_SOURCE
 #define _DEFAULT_SOURCE
-#include "forge_test.h"
+#include "minic_test.h"
 
 #include <signal.h>
 #include <stdlib.h>
@@ -12,16 +12,16 @@ typedef struct {
     const char *name;
     const char *file;
     int line;
-    forge_test_fn fn;
-} ForgeTest;
+    minic_test_fn fn;
+} MinicTest;
 
-static ForgeTest forge_tests[512];
-static int forge_ntests;
-static int forge_fail_fd = -1;
+static MinicTest minic_tests[512];
+static int minic_ntests;
+static int minic_fail_fd = -1;
 
-void forge_register(const char *name, forge_test_fn fn, const char *file, int line) {
-    if (forge_ntests < 512) {
-        forge_tests[forge_ntests++] = (ForgeTest){name, file, line, fn};
+void minic_register(const char *name, minic_test_fn fn, const char *file, int line) {
+    if (minic_ntests < 512) {
+        minic_tests[minic_ntests++] = (MinicTest){name, file, line, fn};
     }
 }
 
@@ -45,11 +45,11 @@ static void json_str(FILE *f, const char *s, size_t limit) {
     fputc('"', f);
 }
 
-void forge_fail(const char *file, int line, const char *expr, const char *expected, const char *got) {
+void minic_fail(const char *file, int line, const char *expr, const char *expected, const char *got) {
     fflush(stdout);
     fflush(stderr);
-    if (forge_fail_fd >= 0) {
-        FILE *f = fdopen(forge_fail_fd, "w");
+    if (minic_fail_fd >= 0) {
+        FILE *f = fdopen(minic_fail_fd, "w");
         const char *base = strrchr(file, '/');
         fprintf(f, "\"file\":");
         json_str(f, base ? base + 1 : file, 256);
@@ -69,13 +69,13 @@ static void quote(char *buf, size_t cap, const char *s) {
     snprintf(buf, cap, "\"%s\"", s);
 }
 
-void forge_assert_str(const char *file, int line, const char *expr, const char *got, const char *expected) {
+void minic_assert_str(const char *file, int line, const char *expr, const char *got, const char *expected) {
     if (got && expected && strcmp(got, expected) == 0) return;
     if (!got && !expected) return;
     char eb[4096], gb[4096];
     quote(eb, sizeof eb, expected);
     quote(gb, sizeof gb, got);
-    forge_fail(file, line, expr, eb, gb);
+    minic_fail(file, line, expr, eb, gb);
 }
 
 static void fmt_array(char *buf, size_t cap, const int *a, size_t n) {
@@ -87,13 +87,13 @@ static void fmt_array(char *buf, size_t cap, const int *a, size_t n) {
     snprintf(buf + off, cap - off, "]");
 }
 
-void forge_assert_int_array(const char *file, int line, const char *expr,
+void minic_assert_int_array(const char *file, int line, const char *expr,
                             const int *got, const int *expected, size_t n) {
     if (memcmp(got, expected, n * sizeof(int)) == 0) return;
     char eb[4096], gb[4096];
     fmt_array(eb, sizeof eb, expected, n);
     fmt_array(gb, sizeof gb, got, n);
-    forge_fail(file, line, expr, eb, gb);
+    minic_fail(file, line, expr, eb, gb);
 }
 
 static char *slurp(FILE *f) {
@@ -106,23 +106,23 @@ static char *slurp(FILE *f) {
     return buf;
 }
 
-static int is_hidden(const ForgeTest *t) { return strstr(t->file, "hidden") != NULL; }
+static int is_hidden(const MinicTest *t) { return strstr(t->file, "hidden") != NULL; }
 
 static int cmp_tests(const void *a, const void *b) {
-    const ForgeTest *x = a, *y = b;
+    const MinicTest *x = a, *y = b;
     if (is_hidden(x) != is_hidden(y)) return is_hidden(x) - is_hidden(y);
     return x->line - y->line;
 }
 
 int main(void) {
-    qsort(forge_tests, (size_t)forge_ntests, sizeof(ForgeTest), cmp_tests);
+    qsort(minic_tests, (size_t)minic_ntests, sizeof(MinicTest), cmp_tests);
     int timeout = 2;
-    const char *t = getenv("FORGE_TIMEOUT");
+    const char *t = getenv("MINIC_TIMEOUT");
     if (t) timeout = atoi(t);
     int failed = 0;
 
-    for (int i = 0; i < forge_ntests; i++) {
-        ForgeTest *test = &forge_tests[i];
+    for (int i = 0; i < minic_ntests; i++) {
+        MinicTest *test = &minic_tests[i];
         int pipefd[2];
         if (pipe(pipefd) != 0) return 2;
         FILE *out = tmpfile();
@@ -131,7 +131,7 @@ int main(void) {
         pid_t pid = fork();
         if (pid == 0) {
             close(pipefd[0]);
-            forge_fail_fd = pipefd[1];
+            minic_fail_fd = pipefd[1];
             dup2(fileno(out), STDOUT_FILENO);
             dup2(fileno(out), STDERR_FILENO);
             alarm((unsigned)timeout);

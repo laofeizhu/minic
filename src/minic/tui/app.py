@@ -1,4 +1,4 @@
-"""The forge TUI: course tree | problem/lesson | built-in vim, with a test panel underneath."""
+"""The minic TUI: course tree | problem/lesson | built-in vim, with a test panel underneath."""
 
 from __future__ import annotations
 
@@ -23,12 +23,12 @@ def _split_meta_keys() -> None:
 
     Typing `Esc` then `:` or `j` quickly (or through tmux's escape-time) delivers both bytes in one
     read; Textual then reports `alt+j`, or drops the ESC entirely for punctuation (`:`), so vim
-    seemed to ignore Esc. forge has no alt bindings, so always split. Patches a private Textual API
+    seemed to ignore Esc. minic has no alt bindings, so always split. Patches a private Textual API
     (checked against textual 8.2.8)."""
     from textual import _xterm_parser, events
 
     cls = _xterm_parser.XTermParser
-    if getattr(cls, "_forge_split", False):
+    if getattr(cls, "_minic_split", False):
         return
     orig = cls._sequence_to_key_events
 
@@ -38,7 +38,7 @@ def _split_meta_keys() -> None:
         yield from orig(self, sequence, False)
 
     cls._sequence_to_key_events = split
-    cls._forge_split = True
+    cls._minic_split = True
 
 
 class _MainScreen(Screen):
@@ -47,8 +47,8 @@ class _MainScreen(Screen):
             self.app._relayout()
 
 
-class ForgeApp(App):
-    TITLE = "forge"
+class MinicApp(App):
+    TITLE = "minic"
     ENABLE_COMMAND_PALETTE = False
     # Layout adapts to the terminal (see _relayout):
     #   wide    tree | doc | editor
@@ -233,7 +233,7 @@ class ForgeApp(App):
         probs = self.s.course.problems()
         solved = sum(self.s.progress.get(p.id).status == "solved" for p in probs)
         t = Text()
-        t.append("forge", "bold")
+        t.append("minic", "bold")
         t.append(f" · {self.s.course.title}   ")
         t.append(f"{solved}/{len(probs)} solved   ", "green")
         t.append(f"★ {self.s.progress.total_stars()}", "yellow")

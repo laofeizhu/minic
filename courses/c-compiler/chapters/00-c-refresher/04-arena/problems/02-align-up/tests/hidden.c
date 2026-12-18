@@ -1,4 +1,4 @@
-#include "forge_test.h"
+#include "minic_test.h"
 #include "align.h"
 
 TEST(align_one_is_identity) {

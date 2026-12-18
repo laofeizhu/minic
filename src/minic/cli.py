@@ -1,4 +1,4 @@
-"""forge command line. With no subcommand, opens the TUI."""
+"""minic command line. With no subcommand, opens the TUI."""
 
 from __future__ import annotations
 
@@ -43,7 +43,7 @@ def cmd_open(s, a):
 def cmd_run(s, a, submit=False):
     p = s.resolve(a.id)
     if p.kind != "code":
-        console.print(f"{p.id} is a {p.kind} problem: use `forge answer`")
+        console.print(f"{p.id} is a {p.kind} problem: use `minic answer`")
         return 1
     rep, st = s.submit(p) if submit else (s.run(p), None)
     console.print(report_text(rep, st.attempts if st is not None else 0))
@@ -55,7 +55,7 @@ def cmd_run(s, a, submit=False):
 def cmd_answer(s, a):
     p = s.resolve(a.id)
     if p.kind == "code":
-        console.print("this is a code problem: use `forge run` / `forge submit`")
+        console.print("this is a code problem: use `minic run` / `minic submit`")
         return 1
     rep, _ = s.answer(p, a.answer)
     console.print(report_text(rep))
@@ -88,12 +88,12 @@ def cmd_check(s, a):
 
 
 def cmd_tui(s, a):
-    from .tui.app import ForgeApp
-    ForgeApp(s).run()
+    from .tui.app import MinicApp
+    MinicApp(s).run()
 
 
 def main(argv: list[str] | None = None) -> int:
-    ap = argparse.ArgumentParser(prog="forge", description="Learn by building, in the terminal.")
+    ap = argparse.ArgumentParser(prog="minic", description="Learn by building, in the terminal.")
     ap.add_argument("--course", default="c-compiler")
     sub = ap.add_subparsers(dest="cmd")
 

@@ -1,4 +1,4 @@
-#include "forge_test.h"
+#include "minic_test.h"
 #include "vec.h"
 
 TEST(free_empty_is_safe) {

@@ -1,4 +1,4 @@
-#include "forge_test.h"
+#include "minic_test.h"
 #include "my_strlen.h"
 #include <stdlib.h>
 

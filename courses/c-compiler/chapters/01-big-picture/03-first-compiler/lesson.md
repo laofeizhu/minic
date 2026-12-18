@@ -1,7 +1,7 @@
 ## Your project: one compiler, growing every chapter
 
 From here on, code problems edit **one** program: your compiler, `mcc`, in
-`~/forge-work/c-compiler/project/`. Each problem adds a piece; nothing is thrown away.
+`~/minic-work/c-compiler/project/`. Each problem adds a piece; nothing is thrown away.
 
 ```
 project/

@@ -2,7 +2,7 @@ title = "Hand-compile (4 + 3) * 6"
 kind = "code"
 difficulty = "easy"
 est_minutes = 10
-e2e_program = "asm"   # your .s file *is* the program: forge assembles it with cc and runs it
+e2e_program = "asm"   # your .s file *is* the program: minic assembles it with cc and runs it
 [files]
 edit = ["answer.s"]
 

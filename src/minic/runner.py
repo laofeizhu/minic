@@ -1,6 +1,6 @@
 """Run a problem's tests and return a structured report.
 
-code    → unit tests: compile your files + forge_test.c + tests with sanitizers, run, parse JSON lines
+code    → unit tests: compile your files + minic_test.c + tests with sanitizers, run, parse JSON lines
           e2e: build your compiler, compile each case's mini-C source, assemble, run, compare exit/stdout
 quiz    → compare chosen option (1-based) to `answer` (0-based index in problem.toml)
 predict → compare typed text to `answer` (or any of `answers`), whitespace-normalized
@@ -69,7 +69,7 @@ class Report:
 
 def run_code(course: Course, problem: Problem, src_dir: Path, hidden: bool) -> Report:
     report = Report("code", hidden)
-    build = Path(tempfile.mkdtemp(prefix="forge-build-"))
+    build = Path(tempfile.mkdtemp(prefix="minic-build-"))
     flags = CFLAGS + (["-Werror"] if problem.werror else [])
     try:
         if problem.has_unit_tests and not _unit_tests(report, course, problem, src_dir, hidden, build, flags):
@@ -97,7 +97,7 @@ def _unit_tests(report: Report, course: Course, problem: Problem, src_dir: Path,
     sources, incs = _c_sources(problem, src_dir, with_main=False)
     tests = [str(t) for t in problem.test_files(hidden)]
     cmd = ["cc", *flags, *incs, f"-I{course.harness_dir}",
-           *sources, str(course.harness_dir / "forge_test.c"), *tests, "-o", str(exe)]
+           *sources, str(course.harness_dir / "minic_test.c"), *tests, "-o", str(exe)]
     proc = subprocess.run(cmd, capture_output=True, text=True, errors="backslashreplace", cwd=src_dir,
                           stdin=subprocess.DEVNULL)
     report.compile_output = _clean(proc.stderr, src_dir, course)
@@ -105,7 +105,7 @@ def _unit_tests(report: Report, course: Course, problem: Problem, src_dir: Path,
         report.compiled = False
         return False
     env = {**os.environ,
-           "FORGE_TIMEOUT": str(problem.data.get("timeout_s", 2)),
+           "MINIC_TIMEOUT": str(problem.data.get("timeout_s", 2)),
            "ASAN_OPTIONS": "detect_leaks=0:abort_on_error=0",
            "UBSAN_OPTIONS": "print_stacktrace=1"}
     try:

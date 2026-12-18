@@ -1,4 +1,4 @@
-#include "forge_test.h"
+#include "minic_test.h"
 #include "mcc.h"
 
 #define HEAD "    .globl _main\n    .p2align 2\n_main:\n"

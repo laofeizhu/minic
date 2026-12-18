@@ -1,4 +1,4 @@
-#include "forge_test.h"
+#include "minic_test.h"
 #include "vec.h"
 
 TEST(example_1_first_pushes) {

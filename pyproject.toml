@@ -1,5 +1,5 @@
 [project]
-name = "forge"
+name = "minic"
 version = "0.1.0"
 description = "Learn by building, in the terminal: LeetCode-style hands-on courses with a built-in vim."
 readme = "README.md"
@@ -12,7 +12,7 @@ dependencies = [
 ]
 
 [project.scripts]
-forge = "forge:main"
+minic = "minic:main"
 
 [build-system]
 requires = ["hatchling"]

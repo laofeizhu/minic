@@ -287,7 +287,7 @@ class Vim(Widget, can_focus=True):
     # -- key handling -----------------------------------------------------------
     async def on_key(self, event: events.Key) -> None:
         if event.key == "ctrl+g":
-            return  # app binding: back to forge
+            return  # app binding: back to minic
         event.stop()
         event.prevent_default()
         ch = event.character if event.character and event.character.isprintable() else None

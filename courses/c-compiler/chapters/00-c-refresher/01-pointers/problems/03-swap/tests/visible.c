@@ -1,4 +1,4 @@
-#include "forge_test.h"
+#include "minic_test.h"
 #include "swap.h"
 
 TEST(example_1_two_variables) {

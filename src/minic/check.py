@@ -1,4 +1,4 @@
-"""`forge check`: validate a course. Reference solutions must pass every test; starters must
+"""`minic check`: validate a course. Reference solutions must pass every test; starters must
 compile and fail at least one test. Run this after writing or generating content."""
 
 from __future__ import annotations
@@ -15,7 +15,7 @@ from .workspace import materialize, project_files
 def _with_files(problem: Problem, use_solution: bool) -> Path:
     """A drill: starter (+ solution). A project problem: scaffold + reference solutions of all earlier
     project problems (+ this one's)."""
-    d = Path(tempfile.mkdtemp(prefix="forge-check-"))
+    d = Path(tempfile.mkdtemp(prefix="minic-check-"))
     if problem.mode == "project":
         materialize(project_files(problem, include_self=use_solution), d)
         return d

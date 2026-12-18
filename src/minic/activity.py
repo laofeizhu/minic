@@ -30,7 +30,7 @@ class Activity:
         self._last_open: str | None = None
 
     def log(self, ev: str, pid: str | None = None, **fields) -> None:
-        if os.environ.get("FORGE_NO_ACTIVITY"):
+        if os.environ.get("MINIC_NO_ACTIVITY"):
             return
         rec = {"ts": datetime.now().isoformat(timespec="seconds"), "sid": self.sid, "ev": ev}
         if pid:

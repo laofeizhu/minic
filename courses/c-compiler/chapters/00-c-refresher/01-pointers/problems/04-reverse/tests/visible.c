@@ -1,4 +1,4 @@
-#include "forge_test.h"
+#include "minic_test.h"
 #include "reverse.h"
 
 TEST(example_1_odd_length) {

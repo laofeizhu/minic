@@ -1,4 +1,4 @@
-"""The user's workspace, ~/forge-work/<course>/:
+"""The user's workspace, ~/minic-work/<course>/:
 
     drills/<problem-id>/   one standalone directory per drill, copied from its starter/
     project/               your compiler, shared by every project-mode problem, started from scaffold/
@@ -34,7 +34,7 @@ def _scaffold_files(course: Course) -> dict[str, Path]:
 def project_files(problem: Problem, include_self: bool) -> dict[str, Path]:
     """Where each project file comes from just before (or after) solving `problem` with the reference
     solutions: scaffold, then every earlier project problem's solution, then this problem's starters for
-    files that don't exist yet. Used by `forge check`; a learner's own project is never rebuilt this way."""
+    files that don't exist yet. Used by `minic check`; a learner's own project is never rebuilt this way."""
     files = _scaffold_files(problem.course)
     for p in problem.course.problems():
         if p.mode != "project":

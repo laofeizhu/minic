@@ -1,4 +1,4 @@
-#include "forge_test.h"
+#include "minic_test.h"
 #include "mcc.h"
 #include <stdio.h>
 
